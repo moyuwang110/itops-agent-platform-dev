@@ -54,6 +54,15 @@ const Approvals = lazy(() => import('./pages/Approvals'));
 const AiRemediations = lazy(() => import('./pages/AiRemediations'));
 const FrontendTests = lazy(() => import('./pages/FrontendTests'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const ZabbixIntegration = lazy(() => import('./pages/monitoring/ZabbixIntegration'));
+const GrafanaIntegration = lazy(() => import('./pages/monitoring/GrafanaIntegration'));
+const GraylogIntegration = lazy(() => import('./pages/monitoring/GraylogIntegration'));
+const Toolbox = lazy(() => import('./pages/Toolbox'));
+const NginxLogAnalyzer = lazy(() => import('./pages/NginxLogAnalyzer'));
+const IPScanner = lazy(() => import('./pages/IPScanner'));
+const LogAnalyzer = lazy(() => import('./pages/LogAnalyzer'));
+const LogAnalysisTasks = lazy(() => import('./pages/LogAnalysisTasks'));
+const LogAnalysisReports = lazy(() => import('./pages/LogAnalysisReports'));
 
 // ==================== 加载占位 ====================
 function PageLoader() {
@@ -129,12 +138,21 @@ function App() {
                     <Route path="ai-root-cause/:id" element={<SuspenseRoute><ProtectedRoute><RCADetail /></ProtectedRoute></SuspenseRoute>} />
                     <Route path="remediation-workbench" element={<SuspenseRoute><ProtectedRoute><RemediationWorkbench /></ProtectedRoute></SuspenseRoute>} />
                     <Route path="ai-insights" element={<SuspenseRoute><ProtectedRoute><AIInsights /></ProtectedRoute></SuspenseRoute>} />
-                  <Route path="frontend-tests" element={<SuspenseRoute><ProtectedRoute><FrontendTests /></ProtectedRoute></SuspenseRoute>} />
-                  <Route path="snmp" element={<SuspenseRoute><ProtectedRoute><SNMPPage /></ProtectedRoute></SuspenseRoute>} />
-                  <Route path="network-discovery" element={<SuspenseRoute><ProtectedRoute><NetworkDiscoveryPage /></ProtectedRoute></SuspenseRoute>} />
-                  <Route path="alert-correlation-groups" element={<SuspenseRoute><ProtectedRoute><AlertCorrelationGroupsPage /></ProtectedRoute></SuspenseRoute>} />
-                  <Route path="approvals" element={<SuspenseRoute><ProtectedRoute><Approvals /></ProtectedRoute></SuspenseRoute>} />
-                  <Route path="ai-remediations" element={<SuspenseRoute><ProtectedRoute><AiRemediations /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="frontend-tests" element={<SuspenseRoute><ProtectedRoute><FrontendTests /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="snmp" element={<SuspenseRoute><ProtectedRoute><SNMPPage /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="network-discovery" element={<SuspenseRoute><ProtectedRoute><NetworkDiscoveryPage /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="alert-correlation-groups" element={<SuspenseRoute><ProtectedRoute><AlertCorrelationGroupsPage /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="approvals" element={<SuspenseRoute><ProtectedRoute><Approvals /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="ai-remediations" element={<SuspenseRoute><ProtectedRoute><AiRemediations /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="monitoring/zabbix" element={<SuspenseRoute><ProtectedRoute><ZabbixIntegration /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="monitoring/grafana" element={<SuspenseRoute><ProtectedRoute><GrafanaIntegration /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="monitoring/graylog" element={<SuspenseRoute><ProtectedRoute><GraylogIntegration /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="toolbox" element={<SuspenseRoute><ProtectedRoute><Toolbox /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="tools/nginx-log-analyzer" element={<SuspenseRoute><ProtectedRoute><NginxLogAnalyzer /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="tools/ip-scanner" element={<SuspenseRoute><ProtectedRoute><IPScanner /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="log-analyzer" element={<SuspenseRoute><ProtectedRoute><LogAnalyzer /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="log-analysis" element={<SuspenseRoute><ProtectedRoute><LogAnalysisTasks /></ProtectedRoute></SuspenseRoute>} />
+                    <Route path="log-analysis/reports" element={<SuspenseRoute><ProtectedRoute><LogAnalysisReports /></ProtectedRoute></SuspenseRoute>} />
                   </Route>
                   <Route path="*" element={<SuspenseRoute><NotFound /></SuspenseRoute>} />
                 </Routes>

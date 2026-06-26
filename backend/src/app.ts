@@ -49,6 +49,8 @@ import changeRoutes from './routes/changeRoutes';
 import aiModelRoutes from './routes/aiModelRoutes';
 import approvalRoutes from './routes/approvalRoutes';
 import aiRemediationRoutes from './routes/aiRemediationRoutes';
+import toolboxRoutes from './routes/toolboxRoutes';
+import nginxLogAnalysisRoutes from './routes/nginxLogAnalysisRoutes';
 import { schedulerService } from './services/schedulerService';
 import { reportService } from './services/reportService';
 import { copilotService } from './services/copilotService';
@@ -80,6 +82,10 @@ import alertAutoRouter from './routes/alertAutoRoutes';
 import linkageRouter from './routes/linkageRoutes';
 import networkDiscoveryRouter from './routes/networkDiscoveryRoutes';
 import alertCorrelationRouter from './routes/alertCorrelationRoutes';
+import monitoringRoutes from './routes/monitoringRoutes';
+import logAnalysisRoutes from './routes/logAnalysisRoutes';
+import ipScannerRoutes from './routes/ipScannerRoutes';
+import { logAnalysisScheduler } from './services/logAnalysisScheduler';
 
 const app = express();
 const httpServer = createServer(app);
@@ -153,6 +159,9 @@ async function initializeApp() {
   
   // Initialize alert correlation service
   alertCorrelationService.start();
+  
+  // Initialize log analysis scheduler
+  logAnalysisScheduler.init();
   
   initTokenBlacklist();
   startCircuitBreakerCleanup();
@@ -269,6 +278,11 @@ app.use('/api', rateLimiter, alertAutoRouter);
 app.use('/api', rateLimiter, linkageRouter);
 app.use('/api', rateLimiter, networkDiscoveryRouter);
 app.use('/api', rateLimiter, alertCorrelationRouter);
+app.use('/api/monitoring', rateLimiter, monitoringRoutes);
+app.use('/api/log-analysis', rateLimiter, logAnalysisRoutes);
+app.use('/api/toolbox', rateLimiter, toolboxRoutes);
+app.use('/api/nginx-log-analysis', rateLimiter, nginxLogAnalysisRoutes);
+app.use('/api', rateLimiter, ipScannerRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

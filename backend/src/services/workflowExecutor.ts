@@ -767,10 +767,12 @@ async function generateWorkflowExecutionReport(
     logger.info('✅ 报告已通过服务生成:', generatedReport.id);
     
     try {
-      logger.info('📄 正在向 reports 表插入报告...');
+      logger.info('📄 正在向 reports 表关联/插入报告...');
+      // PATCH(P1): reportService.generateReport 内部已经 INSERT 了一次,
+      // 这里用 OR REPLACE 以兼容 report 已存在的情形，避免 PRIMARY KEY UNIQUE 冲突
       db.prepare(`
-        INSERT INTO reports (id, name, content, format, task_id, created_at)
-        VALUES (?, ?, ?, ?, ?, datetime('now','localtime'))
+        INSERT OR REPLACE INTO reports (id, name, content, format, task_id, type, created_at)
+        VALUES (?, ?, ?, ?, ?, 'workflow', datetime('now','localtime'))
       `).run(
         generatedReport.id,
         generatedReport.name,

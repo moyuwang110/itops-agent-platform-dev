@@ -151,7 +151,20 @@ class AiRemediationService {
       // 6. 异步执行工作流（会在审批节点暂停）
       setImmediate(async () => {
         try {
-          await executeWorkflow(taskId, workflowParsed, undefined, {
+          const alertInput = `告警信息：
+标题：${input.alertTitle || '未知'}
+来源：zabbix
+严重级别：${input.alertSeverity || '未知'}
+内容：${input.alertContent || '无'}
+设备：${input.deviceName} (${input.deviceIp})
+诊断结果：${input.diagnosis.substring(0, 500)}
+
+修复命令：
+${input.remediationCommands.join('\n')}
+
+请执行以上修复命令并验证结果。`;
+
+          await executeWorkflow(taskId, workflowParsed, alertInput, {
             alert_id: input.alertId,
             device_id: input.deviceId,
             device_ip: input.deviceIp,

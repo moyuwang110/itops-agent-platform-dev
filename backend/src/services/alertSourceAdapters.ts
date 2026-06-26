@@ -109,28 +109,111 @@ export function adaptZabbix(payload: unknown): AlertAdapterResult {
   try {
     const triggerObj = body.TRIGGER as Record<string, unknown> | undefined;
     const hostObj = body.HOST as Record<string, unknown> | undefined;
-    const eventObj = body.event as Record<string, unknown> | undefined;
-    const itemObj = body.ITEM as Record<string, unknown> | undefined;
+    const eventObj = (body.event as Record<string, unknown>) || (body.EVENT as Record<string, unknown>);
+    const itemObj = (body.ITEM as Record<string, unknown>) || (body.item as Record<string, unknown>);
 
-    const trigger = (triggerObj?.NAME as string) || (body.trigger as string) || (eventObj?.name as string);
+    // 支持两种格式：
+    // 1. 嵌套对象格式：{ "TRIGGER": { "NAME": "..." }, "HOST": { "NAME": "..." } }
+    // 2. 扁平键值对格式：{ "trigger": "Trigger Name", "host": "Host Name" }
+
+    // 触发器名称
+    const trigger = (triggerObj?.NAME as string)
+      || (triggerObj?.DESCRIPTION as string)
+      || (body.trigger as string)
+      || (body.trigger_name as string)
+      || (body.TRIGGER_NAME as string)
+      || (eventObj?.name as string)
+      || (body.name as string);
+
     if (!trigger) {
       errors.push('Missing trigger name');
       return { alerts, errors };
     }
 
-    const host = (hostObj?.NAME as string) || (body.host as string) || ((eventObj?.host as Record<string, unknown>)?.name as string) || 'Unknown';
-    const hostIp = (hostObj?.IP as string) || (body.host_ip as string) || '';
-    const rawSeverity = (triggerObj?.SEVERITY as string) || (triggerObj?.PRIORITY as string | number) || (body.severity as string | number) || ((eventObj?.severity as string));
-    const severity = normalizeSeverity(rawSeverity);
-    const eventId = (body.EVENT as Record<string, unknown>)?.ID || (eventObj?.id as string) || (body.eventid as string);
-    const triggerId = (triggerObj?.ID as string) || (body.triggerid as string);
-    const item = (itemObj?.NAME as string) || (body.item as string) || '';
-    const itemValue = (itemObj?.VALUE as string) || ((body.item as Record<string, unknown>)?.value as string) || (body.value as string) || '';
-    const eventTime = ((body.EVENT as Record<string, unknown>)?.TIME as string) || (eventObj?.clock as string) || (body.clock as string);
-    const eventDate = ((body.EVENT as Record<string, unknown>)?.DATE as string) || (eventObj?.date as string);
+    // 主机信息
+    const host = (hostObj?.NAME as string)
+      || (body.host as string)
+      || (body.host_name as string)
+      || (body.HOST_NAME as string)
+      || ((eventObj?.host as Record<string, unknown>)?.name as string)
+      || (eventObj?.host as string)
+      || 'Unknown';
 
-    const eventValue = (body.EVENT as Record<string, unknown>)?.VALUE || (eventObj?.value as string) || (body.value as string);
-    const isResolved = eventValue === '0';
+    // 主机 IP
+    const hostIp = (hostObj?.IP as string)
+      || (body.host_ip as string)
+      || (body.HOST_IP as string)
+      || '';
+
+    // 严重级别（支持数字和文本）
+    const rawSeverity = (triggerObj?.SEVERITY as string | number)
+      || (triggerObj?.PRIORITY as string | number)
+      || (body.severity as string | number)
+      || (body.severity_name as string)
+      || ((eventObj?.severity as string))
+      || (body.trigger_severity as string | number)
+      || (body.TRIGGER_SEVERITY as string | number)
+      || '';
+
+    const severity = normalizeSeverity(rawSeverity);
+
+    // 事件 ID
+    const eventId = (eventObj?.ID as string)
+      || (eventObj?.id as string)
+      || (body.eventid as string)
+      || (body.event_id as string)
+      || (body.EVENT_ID as string)
+      || '';
+
+    // 触发器 ID
+    const triggerId = (triggerObj?.ID as string)
+      || (body.triggerid as string)
+      || (body.trigger_id as string)
+      || (body.TRIGGER_ID as string)
+      || '';
+
+    // 监控项名称
+    const item = (itemObj?.NAME as string)
+      || (itemObj?.LASTVALUE as string)
+      || (body.item as string)
+      || (body.item_name as string)
+      || (body.ITEM_NAME as string)
+      || '';
+
+    // 监控项值
+    const itemValue = (itemObj?.VALUE as string)
+      || (itemObj?.LASTVALUE as string)
+      || ((body.item as Record<string, unknown>)?.value as string)
+      || ((body.item as Record<string, unknown>)?.lastvalue as string)
+      || (body.value as string)
+      || (body.ITEM_VALUE as string)
+      || (body.ITEM_LASTVALUE as string)
+      || '';
+
+    // 事件时间
+    const eventTime = (eventObj?.TIME as string)
+      || (eventObj?.clock as string)
+      || (eventObj?.time as string)
+      || (body.clock as string)
+      || (body.time as string)
+      || (body.EVENT_TIME as string)
+      || '';
+
+    const eventDate = (eventObj?.DATE as string)
+      || (eventObj?.date as string)
+      || (body.date as string)
+      || (body.EVENT_DATE as string)
+      || '';
+
+    // 事件值（0=正常，1=问题）
+    const eventValue = (eventObj?.VALUE as string)
+      || (eventObj?.value as string)
+      || (body.value as string)
+      || (body.problem as string)
+      || (body.EVENT_VALUE as string)
+      || '';
+
+    const isResolved = eventValue === '0' || eventValue === 'OK';
     const content = [
       `Host: ${host}`,
       hostIp ? `IP: ${hostIp}` : '',

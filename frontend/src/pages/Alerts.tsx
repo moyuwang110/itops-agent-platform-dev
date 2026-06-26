@@ -2,7 +2,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { io, Socket } from 'socket.io-client';
-import { Bell, CheckCircle, Clock, AlertCircle, Search, Play, ExternalLink, X as XIcon, Loader2, ListChecks, CheckCircle2, AlertCircle as AlertCircle2, Zap, Wifi, Wrench, Terminal } from 'lucide-react';
+import { Bell, CheckCircle, Clock, AlertCircle, Search, Play, ExternalLink, X as XIcon, Loader2, ListChecks, CheckCircle2, AlertCircle as AlertCircle2, Zap, Wifi, Wrench, Terminal, FileText } from 'lucide-react';
 import { safeFormatDistance } from '../lib/date';
 import clsx from 'clsx';
 import api from '../lib/api';
@@ -353,6 +353,14 @@ export default function Alerts() {
                     </div>
                   </div>
                   <div className="flex gap-2 ml-4">
+                    <button
+                      onClick={() => navigate(`/monitoring/graylog?alertId=${alert.id}`)}
+                      className="px-3 py-1 text-sm bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 rounded-lg hover:bg-cyan-500/20 transition-colors flex items-center gap-1"
+                      title="查看日志"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      查看日志
+                    </button>
                     {alert.status !== 'resolved' && (
                       <button
                         onClick={() => processMutation.mutate(alert.id)}
@@ -400,6 +408,18 @@ export default function Alerts() {
                   >
                     <Wrench className="w-3 h-3" />
                     修复记录
+                  </button>
+                  <button
+                    onClick={() => {
+                      // 构建Graylog查询参数
+                      const source = alert.source || '';
+                      const query = source ? `source:${source}` : '';
+                      navigate(`/monitoring/graylog?query=${encodeURIComponent(query)}&alertId=${alert.id}`);
+                    }}
+                    className="flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 transition-colors px-2 py-1 rounded bg-cyan-500/5 hover:bg-cyan-500/10"
+                  >
+                    <FileText className="w-3 h-3" />
+                    查看日志
                   </button>
                   <button
                     onClick={() => navigate(`/inspection-center?alertId=${alert.id}`)}

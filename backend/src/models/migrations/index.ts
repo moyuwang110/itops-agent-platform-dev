@@ -1,4 +1,4 @@
-﻿import { MigrationManager, Migration } from './migrationFramework';
+import { MigrationManager, Migration } from './migrationFramework';
 import v001InitialSchema from './v001_initial_schema';
 import v002AddApiProvider from './v002_add_api_provider';
 import v003AddAIModelsTable from './v003_add_ai_models';
@@ -14,6 +14,8 @@ import v014AlertCorrelation from './v014_alert_correlation';
 import v015NotificationColumns from './v015_notification_columns';
 import v016DatabasesTable from './v016_databases_table';
 import v017ApprovalRequests from './v017_approval_requests';
+import v018ToolboxTable from './v018_toolbox_table';
+import v019LogAnalysisTables from './v019_log_analysis_tables';
 
 // v009 / v010 导出的不是 Migration 对象，手动包裹
 const v009NetworkCompleteCoverage: Migration = {
@@ -50,6 +52,8 @@ export const ALL_MIGRATIONS: Migration[] = [
   v015NotificationColumns,
   v016DatabasesTable,
   v017ApprovalRequests,
+  v018ToolboxTable,
+  v019LogAnalysisTables,
 ];
 
 export function createMigrationManager(db: any): MigrationManager {

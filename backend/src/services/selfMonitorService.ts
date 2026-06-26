@@ -473,7 +473,7 @@ export class SelfMonitorService {
   private checkErrorRate(): MonitorCheck {
     try {
       const stats = logger.getStats();
-      const errorsLast5Min = stats.lastHour; // 近似
+      const errorsLast5Min = stats.lastFiveMinutes;
 
       if (errorsLast5Min > this.config.errorRateCrit) {
         return {

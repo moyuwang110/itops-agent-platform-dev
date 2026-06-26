@@ -45,6 +45,11 @@ COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 # Copy built static files from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
+# Set timezone to Asia/Shanghai (CST)
+RUN apk add --no-cache tzdata \
+    && ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo 'Asia/Shanghai' > /etc/timezone
+
 # Expose HTTP port
 EXPOSE 80
 

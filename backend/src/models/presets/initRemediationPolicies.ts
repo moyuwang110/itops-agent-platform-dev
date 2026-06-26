@@ -24,7 +24,7 @@ export async function initRemediationPolicies(): Promise<void> {
       alert_source: 'zabbix',
       alert_severity: 'high',
       alert_keywords: JSON.stringify(['disk', 'space', 'full', '磁盘', '存储']),
-      alert_tags: JSON.stringify(['storage', 'disk']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: workflowId,
       workflow_params: JSON.stringify({
@@ -50,7 +50,7 @@ export async function initRemediationPolicies(): Promise<void> {
       alert_source: 'zabbix',
       alert_severity: 'disaster',
       alert_keywords: JSON.stringify(['down', 'stopped', 'unreachable', '宕机', '停止', '不可达']),
-      alert_tags: JSON.stringify(['service', 'process']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: workflowId,
       workflow_params: JSON.stringify({
@@ -75,7 +75,7 @@ export async function initRemediationPolicies(): Promise<void> {
       alert_source: 'zabbix',
       alert_severity: 'warning',
       alert_keywords: JSON.stringify(['cpu', 'high', 'load', 'cpu使用率', '负载']),
-      alert_tags: JSON.stringify(['performance', 'cpu']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: workflowId,
       workflow_params: JSON.stringify({
@@ -97,7 +97,7 @@ export async function initRemediationPolicies(): Promise<void> {
       alert_source: 'zabbix',
       alert_severity: 'high',
       alert_keywords: JSON.stringify(['memory', '内存', 'mem']),
-      alert_tags: JSON.stringify(['performance', 'memory']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: workflowId,
       workflow_params: JSON.stringify({
@@ -119,7 +119,7 @@ export async function initRemediationPolicies(): Promise<void> {
       alert_source: 'zabbix',
       alert_severity: 'high',
       alert_keywords: JSON.stringify(['cpu', '网络设备', 'network', '交换机', '路由器', '核心']),
-      alert_tags: JSON.stringify(['network', 'device']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: workflowId,
       workflow_params: JSON.stringify({
@@ -131,6 +131,32 @@ export async function initRemediationPolicies(): Promise<void> {
       cooldown_seconds: 600,
       enable_verification: 0,
       verification_params: null,
+      verification_timeout_seconds: 120,
+      enable_rollback: 0,
+      rollback_on_failure: 0
+    },
+    {
+      id: uuidv4(),
+      name: 'Zabbix Agent 不可用自动修复',
+      description: '当 Zabbix Agent 不可用时，自动尝试重启 Agent 服务',
+      alert_source: 'zabbix',
+      alert_severity: 'high',
+      alert_keywords: JSON.stringify(['agent is not available', 'Agent is not available', 'Zabbix agent', 'zabbix_agent', 'agent_status', 'Zabbix Agent is not available']),
+      alert_tags: JSON.stringify(['__catch_all__']),
+      execution_mode: 'auto',
+      workflow_id: workflowId,
+      workflow_params: JSON.stringify({
+        server_id: '{{alert.host}}',
+        action: 'restart_agent',
+        agent_type: 'zabbix'
+      }),
+      max_executions_per_hour: 3,
+      cooldown_seconds: 300,
+      enable_verification: 1,
+      verification_params: JSON.stringify({
+        server_id: '{{alert.host}}',
+        check_agent_status: true
+      }),
       verification_timeout_seconds: 120,
       enable_rollback: 0,
       rollback_on_failure: 0

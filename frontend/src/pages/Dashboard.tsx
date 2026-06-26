@@ -206,36 +206,36 @@ export default function Dashboard() {
         </div>
 
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-surface rounded-xl p-6 border border-border animate-pulse">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-lg bg-border/50" />
-                  <div className="w-8 h-8 rounded bg-border/50" />
+              <div key={i} className="bg-surface rounded-xl p-4 border border-border animate-pulse">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="w-10 h-10 rounded-lg bg-border/50" />
+                  <div className="w-6 h-6 rounded bg-border/50" />
                 </div>
-                <div className="h-8 w-16 bg-border/50 rounded mb-2" />
-                <div className="h-4 w-24 bg-border/50 rounded" />
+                <div className="h-6 w-12 bg-border/50 rounded mb-1" />
+                <div className="h-3 w-16 bg-border/50 rounded" />
               </div>
             ))}
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {stats.map((stat) => (
             <div
               key={stat.name}
-              className="bg-surface rounded-xl p-6 border border-border hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all"
+              className="bg-surface rounded-xl p-4 border border-border hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all"
             >
-              <div className="flex items-center justify-between mb-4">
-                <div className={`p-3 rounded-lg ${stat.bg}`}>
-                  <stat.icon className={`w-6 h-6 ${stat.color}`} />
+              <div className="flex items-center justify-between mb-3">
+                <div className={`p-2 rounded-lg ${stat.bg}`}>
+                  <stat.icon className={`w-5 h-5 ${stat.color}`} />
                 </div>
                 {(() => {
                   const TrendIcon = stat.value > 5 ? TrendingUp : stat.value === 0 ? TrendingDown : Minus;
                   const trendColor = stat.value > 5 ? 'text-status-success' : stat.value === 0 ? 'text-status-failed' : 'text-text-secondary';
-                  return <TrendIcon className={`w-5 h-5 ${trendColor}`} />;
+                  return <TrendIcon className={`w-4 h-4 ${trendColor}`} />;
                 })()}
               </div>
-              <h3 className="text-3xl font-bold text-text-primary mb-1">
+              <h3 className="text-2xl font-bold text-text-primary mb-1">
                 {stat.value}
               </h3>
               <p className="text-sm text-text-secondary">{stat.name}</p>

@@ -24,6 +24,7 @@ services:
       - NODE_ENV=production
       - PORT=3001
       - HOST=0.0.0.0
+      - TZ=Asia/Shanghai
       - DATABASE_PATH=/app/data/app.db
       - LOG_LEVEL=${LOG_LEVEL:-info}
       - JWT_SECRET=${JWT_SECRET:?JWT_SECRET must be set for production deployment}

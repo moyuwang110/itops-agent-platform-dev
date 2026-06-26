@@ -42,6 +42,19 @@ function createDatabaseInstance(dbPath: string): Database.Database {
 
   const database = new Database(dbPath);
 
+  // ==================== 自定义 SQL 函数注册 ====================
+  // PATCH(P2): 注册 local_now() 函数，避免 SQL 里使用 local_now() 时报
+  //   "no such function: local_now"。语义与 datetime(now,localtime) 一致，
+  //   返回当前本地时间的 ISO 字符串。
+  try {
+    database.function('local_now', { deterministic: false, varargs: false }, () => {
+      return new Date().toISOString();
+    });
+  } catch (e) {
+    // 重复注册会抛错，吞掉即可（多实例场景）
+    console.warn('[database] local_now() already registered:', (e as Error).message);
+  }
+
   // ==================== WAL 模式优化配置 ====================
   // WAL 模式：写入不阻塞读取，大幅提升并发性能
   database.pragma('journal_mode = WAL');

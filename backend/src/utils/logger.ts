@@ -29,6 +29,7 @@ interface LogStats {
   warnings: number;
   lastHour: number;
   lastDay: number;
+  lastFiveMinutes: number;
 }
 
 class Logger {
@@ -48,10 +49,12 @@ class Logger {
     errors: 0,
     warnings: 0,
     lastHour: 0,
-    lastDay: 0
+    lastDay: 0,
+    lastFiveMinutes: 0
   };
   private lastHourTimestamps: number[] = [];
   private lastDayTimestamps: number[] = [];
+  private lastFiveMinutesTimestamps: number[] = [];
   private errorListeners: Array<(entry: LogEntry) => void> = [];
   private logBuffer: string[] = [];
   private isFlushing = false;
@@ -84,11 +87,13 @@ class Logger {
 
   private startTimestampCleanup(): void {
     setInterval(() => {
+      const fiveMinutesAgo = Date.now() - 5 * 60 * 1000;
       const oneHourAgo = Date.now() - 3600000;
       const oneDayAgo = Date.now() - 86400000;
+      this.lastFiveMinutesTimestamps = this.lastFiveMinutesTimestamps.filter(t => t > fiveMinutesAgo);
       this.lastHourTimestamps = this.lastHourTimestamps.filter(t => t > oneHourAgo);
       this.lastDayTimestamps = this.lastDayTimestamps.filter(t => t > oneDayAgo);
-    }, 60 * 60 * 1000).unref();
+    }, 60 * 1000).unref();
   }
 
   private setupLogFiles(): void {
@@ -183,12 +188,15 @@ class Logger {
   }
 
   getStats(): LogStats {
+    const fiveMinutesAgo = Date.now() - 5 * 60 * 1000;
     const oneHourAgo = Date.now() - 3600000;
     const oneDayAgo = Date.now() - 86400000;
     
+    this.lastFiveMinutesTimestamps = this.lastFiveMinutesTimestamps.filter(t => t > fiveMinutesAgo);
     this.lastHourTimestamps = this.lastHourTimestamps.filter(t => t > oneHourAgo);
     this.lastDayTimestamps = this.lastDayTimestamps.filter(t => t > oneDayAgo);
     
+    this.stats.lastFiveMinutes = this.lastFiveMinutesTimestamps.length;
     this.stats.lastHour = this.lastHourTimestamps.length;
     this.stats.lastDay = this.lastDayTimestamps.length;
     
@@ -313,14 +321,16 @@ class Logger {
     }
 
     const entry = this.format(level, message, options);
+    const now = Date.now();
     
     this.stats.total++;
     this.stats.byLevel[level]++;
-    this.lastHourTimestamps.push(Date.now());
-    this.lastDayTimestamps.push(Date.now());
+    this.lastHourTimestamps.push(now);
+    this.lastDayTimestamps.push(now);
     
     if (level === 'error') {
       this.stats.errors++;
+      this.lastFiveMinutesTimestamps.push(now);
       this.errorListeners.forEach(listener => listener(entry));
     }
     if (level === 'warn') {

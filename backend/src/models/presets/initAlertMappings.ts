@@ -68,6 +68,9 @@ export function initializeAlertMappings() {
     { source: 'zabbix', severity: 'high',     pattern: 'log',     workflow: logWf,      label: 'Zabbix log → 日志分析' },
     { source: 'zabbix', severity: 'high',     pattern: '网络',    workflow: faultWf,    label: 'Zabbix 网络异常 → 故障诊断' },
     { source: 'zabbix', severity: 'high',     pattern: 'network', workflow: faultWf,    label: 'Zabbix network → 故障诊断' },
+    { source: 'zabbix', severity: 'high',     pattern: 'agent is not available', workflow: faultWf,  label: 'Zabbix Agent 不可用 → 故障诊断' },
+    { source: 'zabbix', severity: 'high',     pattern: 'Agent is not available', workflow: faultWf,  label: 'Zabbix Agent 不可用 → 故障诊断' },
+    { source: 'zabbix', severity: 'high',     pattern: 'Zabbix agent', workflow: faultWf,         label: 'Zabbix Agent 问题 → 故障诊断' },
     { source: 'zabbix', severity: 'high',     pattern: null,      workflow: alertWf,    label: 'Zabbix 高告警 → 告警处理' },
 
     // ── medium / warning / info ──

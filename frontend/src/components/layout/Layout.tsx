@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '../../lib/api';
@@ -47,8 +47,12 @@ import {
   BookMarked,
   Cog,
   FlaskConical,
+  Grid3X3,
+  ScrollText,
   Radio,
   Database,
+  ExternalLink,
+  HardDrive,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { useAuth } from '../../contexts/AuthContext';
@@ -136,12 +140,38 @@ const navigationGroups = [
       { name: '设置', href: '/settings', icon: Settings },
     ]
   },
+  {
+    name: '监控集成',
+    icon: BarChart3,
+    items: [
+      { name: 'ZABBIX 监控', href: '/monitoring/zabbix', icon: Activity },
+      { name: 'Grafana 看板', href: '/monitoring/grafana', icon: BarChart3 },
+    ]
+  },
+  {
+    name: '日志分析',
+    icon: ScrollText,
+    items: [
+      { name: '日志查询分析', href: '/log-analyzer', icon: Search },
+      { name: '定时日志分析', href: '/log-analysis', icon: Clock },
+      { name: '日志分析报告', href: '/log-analysis/reports', icon: FileText },
+      { name: 'Graylog日志系统', href: '/monitoring/graylog', icon: Bell },
+      { name: 'Nginx日志分析', href: '/tools/nginx-log-analyzer', icon: FileText },
+    ]
+  },
+  {
+    name: '运维工具箱',
+    icon: Wrench,
+    items: [
+      { name: '工具箱', href: '/toolbox', icon: Grid3X3 },
+      { name: '地址扫描', href: '/tools/ip-scanner', icon: Search },
+    ]
+  },
 ];
 
 export default function Layout() {
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
-    new Set(['首页', '服务器管理', '自动化执行', '告警与AI分析', '自动修复/自愈', '知识库与报告', '系统与用户', '开发与测试'])
-  );
+  // 所有菜单组默认折叠
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
 
   const toggleGroup = (groupName: string) => {
     const newExpanded = new Set(expandedGroups);

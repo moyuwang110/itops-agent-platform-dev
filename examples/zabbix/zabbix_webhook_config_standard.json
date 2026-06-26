@@ -1,0 +1,20 @@
+{
+  "url": "http://your-server:3001/api/webhooks/zabbix",
+  "method": "POST",
+  "content_type": "application/json",
+  "timeout": "30s",
+  "attempts": 3,
+  "interval": "10s",
+  "parameters": [
+    {
+      "name": "payload",
+      "value": "{\"TRIGGER\":{\"NAME\":\"{TRIGGER.NAME}\",\"SEVERITY\":\"{TRIGGER.SEVERITY}\",\"ID\":\"{TRIGGER.ID}\",\"DESCRIPTION\":\"{TRIGGER.DESCRIPTION}\"},\"HOST\":{\"NAME\":\"{HOST.NAME}\",\"IP\":\"{HOST.IP}\",\"ID\":\"{HOST.ID}\"},\"ITEM\":{\"NAME\":\"{ITEM.NAME}\",\"LASTVALUE\":\"{ITEM.LASTVALUE}\",\"ID\":\"{ITEM.ID}\"},\"EVENT\":{\"ID\":\"{EVENT.ID}\",\"VALUE\":\"{EVENT.VALUE}\",\"SEVERITY\":\"{TRIGGER.SEVERITY}\",\"TIME\":\"{EVENT.TIME}\",\"DATE\":\"{EVENT.DATE}\"},\"zbx_event\":{\"eventid\":\"{EVENT.ID}\",\"severity\":\"{TRIGGER.SEVERITY}\"},\"severity_name\":\"{TRIGGER.SEVERITY_NAME}\",\"problem\":\"{EVENT.VALUE}\",\" operational_data\":\"{EVENT.OPDATA}\"}"
+    }
+  ],
+  "headers": [
+    {
+      "name": "Content-Type",
+      "value": "application/json"
+    }
+  ]
+}

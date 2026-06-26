@@ -505,7 +505,16 @@ class RemediationService {
         updated_at: workflow.updated_at
       };
 
-      await executeWorkflow(taskId, parsedWorkflow, undefined, params);
+      const alertInput = `告警信息：
+标题：${alert.title || '未知'}
+来源：${alert.source || '未知'}
+严重级别：${alert.severity || '未知'}
+内容：${alert.content || '无'}
+时间：${new Date().toLocaleString()}
+
+请根据以上告警信息执行相应的修复操作。`;
+
+await executeWorkflow(taskId, parsedWorkflow, alertInput, params);
 
       this.updateExecution(executionId, {
         workflow_execution_id: taskId,

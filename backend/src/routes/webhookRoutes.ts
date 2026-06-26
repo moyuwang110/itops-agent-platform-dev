@@ -189,7 +189,7 @@ function processNormalizedAlert(
     let updated = 0;
     if (alert.external_id) {
       const result = db.prepare(
-        `UPDATE alerts SET status = 'resolved_auto', resolved_at = local_now(),
+        `UPDATE alerts SET status = 'resolved_auto', resolved_at = datetime('now','localtime'),
          resolved_by = 'auto', resolution_notes = ?
          WHERE metadata LIKE ? AND status IN ('new', 'confirmed', 'in_progress')`
       ).run(`Auto-resolved by ${sourceLabel}`, `%${alert.external_id}%`);
@@ -198,7 +198,7 @@ function processNormalizedAlert(
 
     if (updated === 0 && alert.host) {
       db.prepare(
-        `UPDATE alerts SET status = 'resolved_auto', resolved_at = local_now(),
+        `UPDATE alerts SET status = 'resolved_auto', resolved_at = datetime('now','localtime'),
          resolved_by = 'auto', resolution_notes = ?
          WHERE source = ? AND title LIKE ? AND status IN ('new', 'confirmed', 'in_progress')
          AND created_at >= datetime('now', '-24 hours')`

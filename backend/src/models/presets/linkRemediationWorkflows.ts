@@ -121,7 +121,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: 'disaster',
       alert_keywords: JSON.stringify(['disk', 'space', 'full', '95%', '分区', '根分区']),
-      alert_tags: JSON.stringify(['storage', 'disk', 'critical']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'approval',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -153,7 +153,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: 'high',
       alert_keywords: JSON.stringify(['error log', 'exception', 'crash', '故障日志', '异常日志']),
-      alert_tags: JSON.stringify(['log', 'application']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: logAnalysisId,
       workflow_params: JSON.stringify({
@@ -185,7 +185,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: 'disaster',
       alert_keywords: JSON.stringify(['down', 'multiple', 'stopped', '批量宕机', '多服务']),
-      alert_tags: JSON.stringify(['service', 'cluster', 'critical']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'approval',
       workflow_id: changeExecId,
       workflow_params: JSON.stringify({
@@ -216,7 +216,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'prometheus',
       alert_severity: 'high',
       alert_keywords: JSON.stringify(['port', 'unreachable', 'timeout', '端口', '连接超时']),
-      alert_tags: JSON.stringify(['network', 'port', 'connectivity']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -248,7 +248,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'prometheus',
       alert_severity: 'warning',
       alert_keywords: JSON.stringify(['certificate', 'cert', 'expir', '证书', '过期']),
-      alert_tags: JSON.stringify(['security', 'certificate', 'ssl']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'suggestion',
       workflow_id: logAnalysisId,
       workflow_params: JSON.stringify({
@@ -283,7 +283,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: null,  // 匹配任何级别
       alert_keywords: JSON.stringify(['cpu', 'iowait', 'load average', '处理器', 'cpu使用率', 'cpu负载', 'cpu iowait']),
-      alert_tags: JSON.stringify(['performance', 'cpu']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -316,7 +316,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: null,
       alert_keywords: JSON.stringify(['memory', '内存', 'swap', '交换分区', 'oom', 'mem', 'out of memory', '缓存']),
-      alert_tags: JSON.stringify(['performance', 'memory']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -348,7 +348,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: null,
       alert_keywords: JSON.stringify(['disk', '磁盘', '硬盘', 'inode', 'i/o', 'io', '读写', '存储', '分区', 'mount', '空间', 'storage']),
-      alert_tags: JSON.stringify(['storage', 'disk']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -380,7 +380,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: null,
       alert_keywords: JSON.stringify(['down', 'stopped', 'unreachable', '宕机', '停止', '不可达', 'process', '进程', 'service', '服务', 'dead', 'died', 'crash', '崩溃', 'not running', 'is down', '端口']),
-      alert_tags: JSON.stringify(['service', 'process']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -413,7 +413,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: null,
       alert_keywords: JSON.stringify(['network', '网络', 'ping', '丢包', '延迟', 'latency', 'traffic', '流量', '接口', 'interface', 'link', '链路', '带宽', 'bandwidth', '连接', 'connect']),
-      alert_tags: JSON.stringify(['network', 'connectivity']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -445,7 +445,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'zabbix',
       alert_severity: null,
       alert_keywords: JSON.stringify(['ntp', 'time', '时间', '温度', 'temperature', 'hardware', '硬件', 'ups', '电源', 'power', '风扇', 'fan', 'battery', '电池']),
-      alert_tags: JSON.stringify(['system', 'hardware']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: healthCheckId,
       workflow_params: JSON.stringify({
@@ -476,7 +476,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'prometheus',
       alert_severity: null,
       alert_keywords: JSON.stringify(['Node', 'node', 'cpu', 'memory', '磁盘', 'disk', 'high utilization', 'load', 'iowait', 'mem', 'swap', 'filesystem']),
-      alert_tags: JSON.stringify(['prometheus', 'node']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -508,7 +508,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'prometheus',
       alert_severity: null,
       alert_keywords: JSON.stringify(['Kube', 'kube', 'pod', 'container', '容器', 'deployment', 'statefulset', 'crash', 'restart', 'OOMKill', 'OOM', 'Evicted', 'NotReady', 'NodeNotReady', '调度', 'scheduler']),
-      alert_tags: JSON.stringify(['kubernetes', 'kube']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: faultDiagId,
       workflow_params: JSON.stringify({
@@ -541,7 +541,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'elasticsearch',
       alert_severity: null,
       alert_keywords: JSON.stringify(['error', 'exception', '异常', '错误', 'timeout', '超时', 'reject', '拒绝', 'refused', 'failed', 'failure', '失败', 'crash', '崩溃']),
-      alert_tags: JSON.stringify(['log', 'elasticsearch']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'auto',
       workflow_id: logAnalysisId,
       workflow_params: JSON.stringify({
@@ -603,7 +603,7 @@ export function linkRemediationWorkflows(): void {
       alert_source: 'custom',
       alert_severity: 'high',
       alert_keywords: JSON.stringify(['compliance', 'baseline', 'security', '合规', '基线', '安全']),
-      alert_tags: JSON.stringify(['security', 'compliance', 'baseline']),
+      alert_tags: JSON.stringify(['__catch_all__']),
       execution_mode: 'approval',
       workflow_id: changeExecId,
       workflow_params: JSON.stringify({

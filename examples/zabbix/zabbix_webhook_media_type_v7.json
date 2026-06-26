@@ -1,0 +1,71 @@
+{
+  "name": "IT运维自动化平台",
+  "type": "webhook",
+  "parameters": [
+    {
+      "name": "WEBHOOK_URL",
+      "value": "http://your-server:3001/api/webhooks/zabbix"
+    },
+    {
+      "name": "TRIGGER_NAME",
+      "value": "{TRIGGER.NAME}"
+    },
+    {
+      "name": "TRIGGER_SEVERITY",
+      "value": "{TRIGGER.SEVERITY}"
+    },
+    {
+      "name": "HOST_NAME",
+      "value": "{HOST.NAME}"
+    },
+    {
+      "name": "HOST_IP",
+      "value": "{HOST.IP}"
+    },
+    {
+      "name": "ITEM_NAME",
+      "value": "{ITEM.NAME}"
+    },
+    {
+      "name": "ITEM_VALUE",
+      "value": "{ITEM.LASTVALUE}"
+    },
+    {
+      "name": "EVENT_ID",
+      "value": "{EVENT.ID}"
+    },
+    {
+      "name": "EVENT_VALUE",
+      "value": "{EVENT.VALUE}"
+    },
+    {
+      "name": "EVENT_SEVERITY",
+      "value": "{EVENT.SEVERITY}"
+    },
+    {
+      "name": "EVENT_TIME",
+      "value": "{EVENT.TIME}"
+    },
+    {
+      "name": "EVENT_DATE",
+      "value": "{EVENT.DATE}"
+    }
+  ],
+  "script": "var request = new HttpRequest();\n\nvar payload = {\n    TRIGGER: {\n        NAME: params.TRIGGER_NAME,\n        SEVERITY: params.TRIGGER_SEVERITY,\n        ID: '{TRIGGER.ID}'\n    },\n    HOST: {\n        NAME: params.HOST_NAME,\n        IP: params.HOST_IP,\n        ID: '{HOST.ID}'\n    },\n    ITEM: {\n        NAME: params.ITEM_NAME,\n        LASTVALUE: params.ITEM_VALUE\n    },\n    EVENT: {\n        ID: params.EVENT_ID,\n        VALUE: params.EVENT_VALUE,\n        SEVERITY: params.EVENT_SEVERITY,\n        TIME: params.EVENT_TIME,\n        DATE: params.EVENT_DATE\n    },\n    severity_name: params.EVENT_SEVERITY,\n    problem: params.EVENT_VALUE\n};\n\nrequest.addHeader('Content-Type: application/json');\nvar response = request.post(params.WEBHOOK_URL, JSON.stringify(payload));\n\nif (request.getStatus() !== 200) {\n    Zabbix.log(3, '[ITOPS Webhook] 发送失败: HTTP ' + request.getStatus());\n    return '发送失败: HTTP ' + request.getStatus();\n}\n\nZabbix.log(3, '[ITOPS Webhook] 发送成功');\nreturn response;",
+  "description": "将 Zabbix 告警发送到 IT运维自动化平台 (Zabbix 7.x)",
+  "status": "0",
+  "message_templates": [
+    {
+      "eventsource": "0",
+      "recovery": "0",
+      "subject": "问题: {TRIGGER.NAME}",
+      "message": "问题名称: {TRIGGER.NAME}\n主机: {HOST.NAME}\nIP地址: {HOST.IP}\n严重级别: {TRIGGER.SEVERITY}\n问题时间: {EVENT.DATE} {EVENT.TIME}\n事件ID: {EVENT.ID}"
+    },
+    {
+      "eventsource": "0",
+      "recovery": "1",
+      "subject": "已恢复: {TRIGGER.NAME}",
+      "message": "问题已恢复\n问题名称: {TRIGGER.NAME}\n主机: {HOST.NAME}\nIP地址: {HOST.IP}\n恢复时间: {EVENT.DATE} {EVENT.TIME}\n事件ID: {EVENT.ID}"
+    }
+  ]
+}

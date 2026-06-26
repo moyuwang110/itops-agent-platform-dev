@@ -26,6 +26,7 @@ services:
       - PORT=3001
       - HOST=0.0.0.0
       - DATABASE_PATH=/app/data/app.db
+      - TZ=Asia/Shanghai
       - JWT_SECRET=dev-jwt-secret-not-for-production-use
       - DOUBAO_API_KEY=${DOUBAO_API_KEY:-}
       - DOUBAO_API_BASE=${DOUBAO_API_BASE:-https://ark.cn-beijing.volces.com/api/v3}
@@ -73,6 +74,7 @@ services:
       - "5173:3000"            # Vite dev server (内部端口3000 -> 外部5173)
     environment:
       - DOCKER_MODE=true
+      - TZ=Asia/Shanghai
       - VITE_API_BASE_URL=http://backend:3001
     volumes:
       - ../frontend/src:/app/src

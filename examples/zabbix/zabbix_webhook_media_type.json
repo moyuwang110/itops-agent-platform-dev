@@ -1,0 +1,101 @@
+{
+  "name": "IT运维自动化平台",
+  "type": "webhook",
+  "parameters": [
+    {
+      "name": "url",
+      "value": "http://your-server:3001/api/webhooks/zabbix"
+    },
+    {
+      "name": "trigger_name",
+      "value": "{TRIGGER.NAME}"
+    },
+    {
+      "name": "trigger_severity",
+      "value": "{TRIGGER.SEVERITY}"
+    },
+    {
+      "name": "trigger_id",
+      "value": "{TRIGGER.ID}"
+    },
+    {
+      "name": "host_name",
+      "value": "{HOST.NAME}"
+    },
+    {
+      "name": "host_ip",
+      "value": "{HOST.IP}"
+    },
+    {
+      "name": "host_id",
+      "value": "{HOST.ID}"
+    },
+    {
+      "name": "item_name",
+      "value": "{ITEM.NAME}"
+    },
+    {
+      "name": "item_value",
+      "value": "{ITEM.LASTVALUE}"
+    },
+    {
+      "name": "event_id",
+      "value": "{EVENT.ID}"
+    },
+    {
+      "name": "event_value",
+      "value": "{EVENT.VALUE}"
+    },
+    {
+      "name": "event_time",
+      "value": "{EVENT.TIME}"
+    },
+    {
+      "name": "event_date",
+      "value": "{EVENT.DATE}"
+    },
+    {
+      "name": "event_nseverity",
+      "value": "{EVENT.NSEVERITY}"
+    },
+    {
+      "name": "event_severity",
+      "value": "{EVENT.SEVERITY}"
+    },
+    {
+      "name": "event_status",
+      "value": "{EVENT.STATUS}"
+    },
+    {
+      "name": "event_tags",
+      "value": "{EVENT.TAGS}"
+    },
+    {
+      "name": "event_opdata",
+      "value": "{EVENT.OPDATA}"
+    }
+  ],
+  "script": "var request = new HttpRequest();\n\n// 构建告警数据对象\nvar payload = {\n    'TRIGGER': {\n        'NAME': params.trigger_name,\n        'SEVERITY': params.trigger_severity,\n        'ID': params.trigger_id\n    },\n    'HOST': {\n        'NAME': params.host_name,\n        'IP': params.host_ip,\n        'ID': params.host_id\n    },\n    'ITEM': {\n        'NAME': params.item_name,\n        'LASTVALUE': params.item_value\n    },\n    'EVENT': {\n        'ID': params.event_id,\n        'VALUE': params.event_value,\n        'SEVERITY': params.event_severity,\n        'NSEVERITY': params.event_nseverity,\n        'TIME': params.event_time,\n        'DATE': params.event_date,\n        'STATUS': params.event_status,\n        'TAGS': params.event_tags,\n        'OPDATA': params.event_opdata\n    },\n    'severity_name': params.event_severity,\n    'problem': params.event_value\n};\n\n// 发送 POST 请求\nrequest.addHeader('Content-Type: application/json');\nvar response = request.post(params.url, JSON.stringify(payload));\n\n// 检查响应\nif (request.getStatus() !== 200) {\n    Zabbix.log(3, '[ITOPS Webhook] 发送失败: HTTP ' + request.getStatus());\n    Zabbix.log(3, '[ITOPS Webhook] 响应内容: ' + response);\n    return '发送失败: HTTP ' + request.getStatus();\n}\n\nZabbix.log(3, '[ITOPS Webhook] 发送成功: ' + response);\nreturn response;",
+  "description": "将 Zabbix 告警发送到 IT运维自动化平台，触发自动修复流程",
+  "status": "0",
+  "message_templates": [
+    {
+      "eventsource": "0",
+      "recovery": "0",
+      "subject": "问题: {TRIGGER.NAME}",
+      "message": "问题名称: {TRIGGER.NAME}\n主机: {HOST.NAME}\nIP地址: {HOST.IP}\n严重级别: {TRIGGER.SEVERITY}\n问题时间: {EVENT.DATE} {EVENT.TIME}\n问题详情: {ITEM.NAME}: {ITEM.LASTVALUE}\n事件ID: {EVENT.ID}"
+    },
+    {
+      "eventsource": "0",
+      "recovery": "1",
+      "subject": "已恢复: {TRIGGER.NAME}",
+      "message": "问题已恢复\n问题名称: {TRIGGER.NAME}\n主机: {HOST.NAME}\nIP地址: {HOST.IP}\n恢复时间: {EVENT.DATE} {EVENT.TIME}\n事件ID: {EVENT.ID}"
+    },
+    {
+      "eventsource": "3",
+      "recovery": "0",
+      "subject": "问题更新: {TRIGGER.NAME}",
+      "message": "问题状态更新\n问题名称: {TRIGGER.NAME}\n主机: {HOST.NAME}\nIP地址: {HOST.IP}\n更新时间: {EVENT.DATE} {EVENT.TIME}\n事件ID: {EVENT.ID}"
+    }
+  ]
+}
